@@ -1,0 +1,321 @@
+/* ==========================================================================
+   MUARA MOTION SYSTEM (v2) — Calm Motion & Dual Theme Tokens
+   ========================================================================== */
+
+:root {
+  /* Durasi & Kurva Gerak */
+  --muara-ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --muara-ease-breath: ease-in-out;
+  --muara-dur-fast: 280ms;
+  --muara-dur-reveal: 650ms;
+  --muara-dur-theme: 650ms;
+  --muara-stagger: 70ms;
+
+  /* Palet Tema Pagi (Default) */
+  --muara-sage: #4A6B53;
+  --muara-sage-soft: rgba(74, 107, 83, 0.14);
+  --muara-river: #4E7D87;
+  --muara-river-soft: rgba(78, 125, 135, 0.14);
+  --muara-sand: #F4EFE6;
+  --muara-mist: #E4E9E3;
+  --muara-glass-bg: rgba(244, 239, 230, 0.78);
+  --muara-glass-bg-strong: rgba(244, 239, 230, 0.90);
+  --muara-glass-border: rgba(31, 45, 39, 0.12);
+  --muara-glass-border-hover: rgba(74, 107, 83, 0.38);
+  --muara-text: #1F2D27;
+  --muara-text-muted: #4C5D55;
+  --muara-gold: #C99A52;
+  --muara-gold-soft: rgba(201, 154, 82, 0.18);
+  --muara-danger: #9B4B44;
+  --muara-shadow: 0 8px 24px rgba(31, 45, 39, 0.08);
+  --muara-shadow-lift: 0 14px 32px rgba(31, 45, 39, 0.14);
+  --muara-backdrop-blur: 12px;
+  --muara-header-bg: rgba(244, 239, 230, 0.72);
+  --muara-scrim: linear-gradient(
+    105deg,
+    rgba(244, 239, 230, 0.76) 0%,
+    rgba(244, 239, 230, 0.42) 52%,
+    rgba(244, 239, 230, 0.08) 100%
+  );
+  --muara-input-bg: rgba(255, 252, 246, 0.72);
+  --muara-on-accent: #F9F6F0;
+
+  /* Offset Parallax Kursor (Diperbarui via motion.js) */
+  --px: 0px;
+  --py: 0px;
+}
+
+[data-theme="dark"] {
+  /* Palet Tema Malam */
+  --muara-sage: #7BA086;
+  --muara-sage-soft: rgba(123, 160, 134, 0.18);
+  --muara-river: #6FA3B0;
+  --muara-river-soft: rgba(111, 163, 176, 0.18);
+  --muara-sand: #151F1D;
+  --muara-mist: #243330;
+  --muara-glass-bg: rgba(21, 31, 29, 0.76);
+  --muara-glass-bg-strong: rgba(17, 26, 24, 0.90);
+  --muara-glass-border: rgba(226, 232, 224, 0.14);
+  --muara-glass-border-hover: rgba(223, 180, 106, 0.42);
+  --muara-text: #EDE7DC;
+  --muara-text-muted: #B0BCB6;
+  --muara-gold: #DFB46A;
+  --muara-gold-soft: rgba(223, 180, 106, 0.18);
+  --muara-danger: #D9827A;
+  --muara-shadow: 0 10px 28px rgba(4, 9, 8, 0.42);
+  --muara-shadow-lift: 0 16px 38px rgba(4, 9, 8, 0.56);
+  --muara-backdrop-blur: 14px;
+  --muara-header-bg: rgba(16, 24, 23, 0.72);
+  --muara-scrim: linear-gradient(
+    105deg,
+    rgba(11, 20, 22, 0.74) 0%,
+    rgba(11, 20, 22, 0.40) 55%,
+    rgba(11, 20, 22, 0.08) 100%
+  );
+  --muara-input-bg: rgba(12, 20, 19, 0.65);
+  --muara-on-accent: #131D1A;
+}
+
+/* --------------------------------------------------------------------------
+   1. Keyframes
+   -------------------------------------------------------------------------- */
+
+@keyframes muaraFadeRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes muaraWaterDrift {
+  0% {
+    transform: translate3d(-1.5%, 0, 0) scale(1.02);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.05);
+    opacity: 0.74;
+  }
+}
+
+@keyframes muaraFireflyFloat {
+  0%, 100% {
+    opacity: 0.12;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate3d(12px, -18px, 0) scale(1.15);
+  }
+}
+
+@keyframes muaraMascotBreath {
+  0%, 100% {
+    transform: translate3d(var(--px), var(--py), 0);
+  }
+  50% {
+    transform: translate3d(var(--px), calc(var(--py) - 3px), 0);
+  }
+}
+
+@keyframes muaraLakeParallax {
+  0%, 100% {
+    transform: translate3d(calc(var(--px) * -0.4), calc(var(--py) * -0.4), 0) scale(1.03);
+  }
+}
+
+@keyframes muaraTimerPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes muaraIdeaRipple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 154, 82, 0.48);
+    transform: translate3d(0, 6px, 0);
+    opacity: 0.35;
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(201, 154, 82, 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Kelas Utilitas Komponen Muara
+   -------------------------------------------------------------------------- */
+
+.muara-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  will-change: opacity, transform;
+}
+
+.muara-reveal.is-visible {
+  animation: muaraFadeRise var(--muara-dur-reveal) var(--muara-ease-calm) forwards;
+}
+
+.delay-1 { animation-delay: calc(var(--muara-stagger) * 1); }
+.delay-2 { animation-delay: calc(var(--muara-stagger) * 2); }
+.delay-3 { animation-delay: calc(var(--muara-stagger) * 3); }
+.delay-4 { animation-delay: calc(var(--muara-stagger) * 4); }
+
+/* Ambient Water Shimmer */
+.muara-ambient-shimmer {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 65% 68%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(78, 125, 135, 0.08) 42%,
+    transparent 74%
+  );
+  animation: muaraWaterDrift 21s var(--muara-ease-breath) infinite alternate;
+  will-change: transform, opacity;
+}
+
+[data-theme="dark"] .muara-ambient-shimmer {
+  background: radial-gradient(
+    ellipse at 68% 66%,
+    rgba(162, 204, 214, 0.16) 0%,
+    rgba(111, 163, 176, 0.06) 44%,
+    transparent 75%
+  );
+}
+
+/* Kunang-Kunang Malam (Hanya aktif di Mode Malam) */
+.muara-firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #E6C27A;
+  box-shadow: 0 0 10px 2px rgba(230, 194, 122, 0.7);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--muara-dur-theme) var(--muara-ease-breath);
+  will-change: transform, opacity;
+}
+
+[data-theme="dark"] .muara-firefly {
+  animation: muaraFireflyFloat 13s var(--muara-ease-breath) infinite;
+}
+
+/* Glass Card Soft Lift */
+.muara-card {
+  background: var(--muara-glass-bg);
+  color: var(--muara-text);
+  border: 1px solid var(--muara-glass-border);
+  box-shadow: var(--muara-shadow);
+  backdrop-filter: blur(var(--muara-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--muara-backdrop-blur));
+  transition:
+    transform var(--muara-dur-fast) var(--muara-ease-calm),
+    box-shadow var(--muara-dur-fast) var(--muara-ease-calm),
+    border-color var(--muara-dur-fast) var(--muara-ease-calm),
+    background-color var(--muara-dur-theme) var(--muara-ease-breath),
+    color var(--muara-dur-theme) var(--muara-ease-breath);
+}
+
+.muara-card-interactive:hover,
+.muara-card-interactive:focus-within {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: var(--muara-shadow-lift);
+  border-color: var(--muara-glass-border-hover);
+}
+
+/* Napas & Parallax Maskot 2D */
+.muara-mascot-layer {
+  animation: muaraMascotBreath 6s var(--muara-ease-breath) infinite;
+  will-change: transform;
+}
+
+/* Timer Fokus Tenang */
+.muara-timer-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muara-timer-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muara-gold);
+  position: relative;
+  flex-shrink: 0;
+  opacity: 0.45;
+  transition: opacity 250ms ease;
+}
+
+.muara-timer-active .muara-timer-dot {
+  opacity: 1;
+}
+
+.muara-timer-active .muara-timer-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muara-gold);
+  animation: muaraTimerPulse 4s var(--muara-ease-breath) infinite;
+  pointer-events: none;
+}
+
+/* Theme Crossfade Layer */
+.muara-theme-layer {
+  transition:
+    opacity var(--muara-dur-theme) var(--muara-ease-breath),
+    background-color var(--muara-dur-theme) var(--muara-ease-breath),
+    color var(--muara-dur-theme) var(--muara-ease-breath);
+}
+
+/* Idea Ripple Feedback */
+.muara-idea-new {
+  animation: muaraIdeaRipple 550ms var(--muara-ease-calm) forwards;
+}
+
+/* Toast gentle fade */
+.muara-toast-enter {
+  animation: muaraFadeRise 320ms var(--muara-ease-calm) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   3. Aksesibilitas: Kurangi Gerak (prefers-reduced-motion)
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .muara-ambient-shimmer,
+  .muara-firefly,
+  .muara-mascot-layer,
+  .muara-timer-active .muara-timer-dot::after {
+    animation: none !important;
+  }
+
+  .muara-reveal,
+  .muara-reveal.is-visible,
+  .muara-idea-new,
+  .muara-toast-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .muara-card,
+  .muara-theme-layer {
+    transition-duration: 120ms !important;
+  }
+
+  .muara-card-interactive:hover,
+  .muara-card-interactive:focus-within {
+    transform: none !important;
+  }
+}

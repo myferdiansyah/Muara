@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muara — Dunia Utama</title>
+  <meta name="description" content="Ruang belajar mandiri yang tenang, lapang, dan berbasis topik nyata." />
+  <link rel="icon" type="image/png" href="assets/images/01_Logo_Ikon_Muara.png" />
+
+  <!-- Typography: Lora (Wordmark & Sapaan) + Plus Jakarta Sans (UI & Kartu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Terapkan tema tersimpan lebih awal agar bebas kedip -->
+  <script>
+    if (localStorage.getItem('muara-theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Latar Danau Dual Tema (Foto Final dari assets/images + SVG Fallback Bawaan) -->
+  <div class="muara-scene" aria-hidden="true">
+    <!-- Mode Pagi -->
+    <div id="sceneLayerLight" class="scene-layer scene-layer--light">
+      <svg class="scene-svg-fallback" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyMorning" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D7E6DF" />
+            <stop offset="52%" stop-color="#EFE9DB" />
+            <stop offset="100%" stop-color="#F6E5C8" />
+          </linearGradient>
+          <linearGradient id="lakeMorning" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9EBBC0" />
+            <stop offset="50%" stop-color="#769BA3" />
+            <stop offset="100%" stop-color="#4E7D87" />
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="76%" cy="38%" r="28%">
+            <stop offset="0%" stop-color="#FFF4D8" stop-opacity="0.92" />
+            <stop offset="45%" stop-color="#E7C88B" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#E7C88B" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#skyMorning)" />
+        <rect width="1440" height="900" fill="url(#sunGlow)" />
+        <circle cx="1095" cy="340" r="68" fill="#FFF7E2" opacity="0.72" />
+        <!-- Bukit jauh -->
+        <path d="M0 500 Q 220 390 480 465 T 980 430 Q 1230 370 1440 450 L1440 580 L0 580 Z" fill="#9BB3A4" opacity="0.58" />
+        <!-- Bukit tengah -->
+        <path d="M0 545 Q 310 460 640 520 T 1220 495 Q 1340 475 1440 510 L1440 600 L0 600 Z" fill="#6D8C78" opacity="0.68" />
+        <!-- Permukaan danau -->
+        <rect y="545" width="1440" height="355" fill="url(#lakeMorning)" />
+        <!-- Riak cahaya halus -->
+        <ellipse cx="1095" cy="610" rx="180" ry="12" fill="#FFF4D6" opacity="0.34" />
+        <ellipse cx="1080" cy="660" rx="260" ry="15" fill="#FFF4D6" opacity="0.22" />
+        <ellipse cx="1040" cy="730" rx="340" ry="18" fill="#FFF4D6" opacity="0.14" />
+        <!-- Dermaga kayu minimalis di kanan bawah -->
+        <path d="M1140 900 L1215 730 L1440 730 L1440 900 Z" fill="#52463A" opacity="0.52" />
+        <line x1="1225" y1="730" x2="1225" y2="695" stroke="#42372C" stroke-width="6" opacity="0.55" />
+        <line x1="1320" y1="730" x2="1320" y2="698" stroke="#42372C" stroke-width="6" opacity="0.55" />
+        <!-- Siluet dahan & daun tepi kiri atas -->
+        <path d="M0 0 L240 0 Q140 90 40 160 L0 180 Z" fill="#4A6B53" opacity="0.14" />
+      </svg>
+      <img id="scenePhotoLight" class="scene-photo" alt="" />
+    </div>
+
+    <!-- Mode Malam -->
+    <div id="sceneLayerDark" class="scene-layer scene-layer--dark">
+      <svg class="scene-svg-fallback" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B161C" />
+            <stop offset="55%" stop-color="#14292E" />
+            <stop offset="100%" stop-color="#1E393B" />
+          </linearGradient>
+          <linearGradient id="lakeNight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#183238" />
+            <stop offset="55%" stop-color="#102226" />
+            <stop offset="100%" stop-color="#091316" />
+          </linearGradient>
+          <radialGradient id="moonGlow" cx="76%" cy="28%" r="24%">
+            <stop offset="0%" stop-color="#DCECF0" stop-opacity="0.45" />
+            <stop offset="50%" stop-color="#6FA3B0" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#6FA3B0" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#skyNight)" />
+        <rect width="1440" height="900" fill="url(#moonGlow)" />
+        <!-- Bintang lembut -->
+        <circle cx="240" cy="140" r="1.4" fill="#EDE7DC" opacity="0.5" />
+        <circle cx="480" cy="110" r="1.1" fill="#EDE7DC" opacity="0.4" />
+        <circle cx="710" cy="165" r="1.5" fill="#EDE7DC" opacity="0.55" />
+        <circle cx="920" cy="95" r="1.2" fill="#EDE7DC" opacity="0.45" />
+        <circle cx="1290" cy="130" r="1.4" fill="#EDE7DC" opacity="0.5" />
+        <!-- Bulan sabit -->
+        <circle cx="1100" cy="245" r="42" fill="#EDE7DC" opacity="0.88" />
+        <circle cx="1116" cy="233" r="36" fill="#0F2026" />
+        <!-- Bukit malam -->
+        <path d="M0 500 Q 220 390 480 465 T 980 430 Q 1230 370 1440 450 L1440 580 L0 580 Z" fill="#182D2E" opacity="0.86" />
+        <path d="M0 545 Q 310 460 640 520 T 1220 495 Q 1340 475 1440 510 L1440 600 L0 600 Z" fill="#112122" opacity="0.92" />
+        <!-- Permukaan danau -->
+        <rect y="545" width="1440" height="355" fill="url(#lakeNight)" />
+        <!-- Pantulan perak-biru bulan -->
+        <ellipse cx="1100" cy="605" rx="140" ry="9" fill="#BBD7DF" opacity="0.22" />
+        <ellipse cx="1090" cy="655" rx="220" ry="12" fill="#BBD7DF" opacity="0.14" />
+        <ellipse cx="1060" cy="725" rx="300" ry="16" fill="#BBD7DF" opacity="0.09" />
+        <!-- Dermaga kayu malam -->
+        <path d="M1140 900 L1215 730 L1440 730 L1440 900 Z" fill="#0D1615" opacity="0.86" />
+        <line x1="1225" y1="730" x2="1225" y2="695" stroke="#182321" stroke-width="6" />
+        <line x1="1320" y1="730" x2="1320" y2="698" stroke="#182321" stroke-width="6" />
+      </svg>
+      <img id="scenePhotoDark" class="scene-photo" alt="" />
+    </div>
+  </div>
+
+  <!-- Ambient Shimmer + Kunang-Kunang Malam + Readability Scrim -->
+  <div class="scene-shimmer muara-ambient-shimmer" aria-hidden="true"></div>
+  <div id="sceneFireflies" class="scene-fireflies" aria-hidden="true"></div>
+  <div class="scene-scrim" aria-hidden="true"></div>
+
+  <!-- Top Header Tipis -->
+  <header class="muara-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="dermaga" aria-label="Kembali ke Dermaga Muara">
+        <span class="brand-icon-wrap">
+          <img id="brandLogoImg" class="brand-icon-img" alt="Ikon Muara" />
+          <svg class="brand-icon-svg" viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+            <path d="M18 4 C12 13 7 18.5 7 24 a11 11 0 0 0 22 0 C29 18.5 24 13 18 4 Z" fill="none" stroke="var(--muara-sage)" stroke-width="2.2" />
+            <path d="M11 24 Q15 20.5 18 24 T25 24" fill="none" stroke="var(--muara-river)" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M14 28.5 Q18 26 22 28.5" fill="none" stroke="var(--muara-river)" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-wordmark-text">Muara</span>
+          <svg class="brand-wordmark-wave" viewBox="0 0 56 6" aria-hidden="true">
+            <path d="M1 3.5 Q14 0.5 28 3.5 T55 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-btn is-active" data-nav="dermaga">Dermaga</button>
+        <button type="button" class="nav-btn" data-nav="belajar">Ruang Belajar</button>
+        <button type="button" class="nav-btn" data-nav="ide">Kolam Ide</button>
+        <button type="button" class="nav-btn" data-nav="arsip">Arsip</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="searchOpenBtn" class="icon-btn" title="Cari cepat (Ctrl+K)" aria-label="Cari cepat">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+        </button>
+
+        <button type="button" id="timerPillBtn" class="timer-pill" title="Timer Fokus Tenang">
+          <span class="muara-timer-dot" aria-hidden="true"></span>
+          <span id="timerPillTime" class="muara-timer-num">25:00</span>
+          <span class="timer-pill-label">Fokus</span>
+        </button>
+
+        <button type="button" class="icon-btn" data-theme-toggle title="Ganti tema Pagi/Malam" aria-label="Ganti tema">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="muara-main">
+
+    <!-- ==================== VIEW 1: DERMAGA UTAMA ==================== -->
+    <section class="view-panel is-active" data-view="dermaga">
+      <div class="hero-safe-zone">
+        <div class="greeting-meta muara-reveal delay-1">
+          <span class="greeting-dot" aria-hidden="true"></span>
+          <span id="heroDate">Hari ini</span>
+          <span>•</span>
+          <span>Dermaga Utama</span>
+        </div>
+
+        <h1 id="heroGreeting" class="hero-title muara-reveal delay-1">Selamat datang, Ferdiansyah</h1>
+
+        <div class="hero-focus-row muara-reveal delay-2">
+          <span class="hero-focus-label">Fokus hari ini</span>
+          <button type="button" id="heroFocusBtn" class="hero-focus-btn" title="Klik untuk mengubah fokus hari ini">
+            <span id="heroFocusText"></span>
+          </button>
+        </div>
+
+        <!-- Timer Fokus Tenang -->
+        <div id="timerCard" class="timer-card muara-card muara-reveal delay-3">
+          <div class="timer-left">
+            <div class="timer-display-wrap">
+              <span class="muara-timer-dot" aria-hidden="true"></span>
+              <span id="timerDisplay" class="timer-display muara-timer-num">25:00</span>
+            </div>
+            <div class="timer-meta">
+              <span class="timer-title">Timer Fokus Tenang</span>
+              <span id="timerSub" class="timer-sub">Belum ada sesi hari ini • santai saja</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <div class="preset-group" role="group" aria-label="Durasi sesi fokus">
+              <button type="button" class="preset-btn" data-mins="15">15m</button>
+              <button type="button" class="preset-btn is-active" data-mins="25">25m</button>
+              <button type="button" class="preset-btn" data-mins="45">45m</button>
+            </div>
+            <button type="button" id="timerToggleBtn" class="btn btn-primary btn-sm">Mulai</button>
+            <button type="button" id="timerResetBtn" class="btn btn-ghost btn-sm">Ulang</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aliran Topik Belajar -->
+      <section class="section-block section-block--topics muara-reveal delay-4">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Aliran Topik Belajar</h2>
+            <p class="section-subtitle">Fokus pada topik nyata dalam 4 langkah ringan: Penasaran → Eksplorasi → Praktik → Refleksi.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+            <div class="filter-bar">
+              <button type="button" class="filter-btn is-active" data-topic-filter="Semua">Semua</button>
+              <button type="button" class="filter-btn" data-topic-filter="Berjalan">Berjalan</button>
+              <button type="button" class="filter-btn" data-topic-filter="Jeda">Jeda</button>
+            </div>
+            <button type="button" id="addTopicBtnHome" class="btn btn-primary btn-sm">+ Topik</button>
+          </div>
+        </div>
+
+        <div id="homeTopicsGrid" class="topics-grid"></div>
+      </section>
+
+      <!-- Area Scroll Bawah: 2 Kolom Seimbang -->
+      <div class="lower-grid">
+        <section class="panel-card muara-card muara-reveal">
+          <div class="panel-head">
+            <h2>Kolam Ide</h2>
+            <button type="button" class="text-link-btn" data-nav="ide">Lihat semua →</button>
+          </div>
+          <form id="homeIdeaForm" class="idea-form">
+            <input class="field-input" name="ideaText" placeholder="Tangkap ide cepat lalu tekan Enter..." autocomplete="off" required />
+            <select class="field-select" name="ideaTag" aria-label="Kategori ide">
+              <option value="Topik">Topik</option>
+              <option value="Proyek">Proyek</option>
+              <option value="Catatan">Catatan</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+          </form>
+          <div id="homeIdeasList" class="idea-list"></div>
+        </section>
+
+        <section class="panel-card muara-card muara-reveal delay-1">
+          <div class="panel-head">
+            <h2>Arsip / Jejak Santai</h2>
+            <button type="button" class="text-link-btn" data-nav="arsip">Buka arsip →</button>
+          </div>
+          <div id="homeArchiveList" class="archive-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: RUANG BELAJAR ==================== -->
+    <section class="view-panel" data-view="belajar">
+      <div class="study-banner muara-card">
+        <img id="studyBannerImg" class="study-banner-bg" alt="" />
+        <div class="study-banner-content">
+          <h1>Ruang Belajar</h1>
+          <p>Peta langkah, katalog riset, tautan dokumen, dan catatan evaluasi tersimpan rapi di dalam masing-masing topik.</p>
+        </div>
+        <button type="button" id="addTopicBtnStudy" class="btn btn-primary btn-sm" style="position:relative; z-index:1;">+ Topik Baru</button>
+      </div>
+
+      <div class="workspace-grid">
+        <aside id="studySidebar" class="topic-sidebar muara-card" aria-label="Daftar topik belajar"></aside>
+        <div id="studyDetail" class="workspace-detail muara-card"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: KOLAM IDE ==================== -->
+    <section class="view-panel" data-view="ide">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title" style="font-size:1.85rem;">Kolam Ide</h1>
+          <p class="section-subtitle">Tangkap gagasan sebelum hilang. Jika sudah matang, angkat langsung menjadi Topik Belajar baru.</p>
+        </div>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn is-active" data-idea-filter="Semua">Semua</button>
+          <button type="button" class="filter-btn" data-idea-filter="Topik">Topik</button>
+          <button type="button" class="filter-btn" data-idea-filter="Proyek">Proyek</button>
+          <button type="button" class="filter-btn" data-idea-filter="Catatan">Catatan</button>
+        </div>
+      </div>
+
+      <div class="panel-card muara-card">
+        <form id="fullIdeaForm" class="idea-form">
+          <input class="field-input" name="ideaText" placeholder="Tulis ide baru..." autocomplete="off" required />
+          <select class="field-select" name="ideaTag" aria-label="Kategori ide">
+            <option value="Topik">Topik</option>
+            <option value="Proyek">Proyek</option>
+            <option value="Catatan">Catatan</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">Lempar ke Kolam</button>
+        </form>
+        <div id="fullIdeasList" class="idea-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ARSIP & PENGATURAN ==================== -->
+    <section class="view-panel" data-view="arsip">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title" style="font-size:1.85rem;">Arsip &amp; Jejak Santai</h1>
+          <p class="section-subtitle">Semua topik selesai, ide tersimpan, riwayat fokus, serta cadangan data JSON Muara.</p>
+        </div>
+      </div>
+
+      <div class="archive-grid">
+        <section class="panel-card muara-card">
+          <div class="panel-head"><h2>Topik Selesai</h2></div>
+          <div id="archiveTopicsList" class="archive-list"></div>
+        </section>
+
+        <section class="panel-card muara-card">
+          <div class="panel-head"><h2>Ide Terarsip</h2></div>
+          <div id="archiveIdeasList" class="archive-list"></div>
+        </section>
+
+        <section class="panel-card muara-card">
+          <div class="panel-head"><h2>Riwayat Sesi Fokus</h2></div>
+          <div id="archiveSessionsList" class="archive-list"></div>
+        </section>
+
+        <section class="panel-card muara-card">
+          <div class="panel-head"><h2>Data &amp; Pengaturan Visual</h2></div>
+
+          <div class="setting-row">
+            <div class="setting-desc">
+              <strong>Layer Maskot 2D Terpisah</strong>
+              <span>Aktifkan jika latar danaumu belum memuat maskot (bukan fixed di ponsel).</span>
+            </div>
+            <label class="switch">
+              <input id="settingSeparateMascot" type="checkbox" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-desc">
+              <strong>Suara Bel Timer Fokus</strong>
+              <span>Chime lembut saat sesi hitung mundur selesai.</span>
+            </div>
+            <label class="switch">
+              <input id="settingTimerSound" type="checkbox" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;">
+            <button type="button" id="exportDataBtn" class="btn btn-primary btn-sm">Ekspor Backup JSON</button>
+            <button type="button" id="importDataBtn" class="btn btn-secondary btn-sm">Pulihkan JSON</button>
+            <button type="button" id="resetDataBtn" class="btn btn-danger-ghost btn-sm">Reset Contoh</button>
+            <input id="importFileInput" class="hidden-file-input" type="file" accept="application/json,.json" />
+          </div>
+          <p style="margin:0; font-size:0.78rem; color:var(--muara-text-muted);">
+            Simpan hasil ekspor JSON secara berkala ke Google Drive: <strong>Muara / 04 - Backup Data</strong>.
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <!-- Optional separate 2D Mascot (never fixed on mobile) -->
+    <div id="mascotDock" class="muara-mascot-dock" aria-hidden="true">
+      <img id="mascotDockImg" class="muara-mascot-layer" alt="" />
+    </div>
+  </main>
+
+  <footer class="muara-footer">
+    <span>Muara v2 • Dunia Utama (2D)</span>
+    <span>Tekan <strong>Ctrl+K</strong> atau <strong>/</strong> untuk cari cepat</span>
+  </footer>
+
+  <!-- Modal Tambah/Edit Topik -->
+  <div id="topicModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="topicModalTitle">Tambah Topik Belajar</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">Tutup</button>
+      </div>
+      <form id="topicForm" class="form-stack">
+        <div class="form-group">
+          <label for="topicTitleInput">Judul Topik</label>
+          <input id="topicTitleInput" name="title" class="field-input" placeholder="Misal: Forex ICT — Order Block & Killzone" required />
+        </div>
+        <div class="form-group">
+          <label for="topicSourceInput">Sumber Utama</label>
+          <input id="topicSourceInput" name="source" class="field-input" placeholder="Misal: @innercircletrader, SkillPedia, AppFlowy" />
+        </div>
+        <div class="form-group">
+          <label for="topicStatusInput">Status</label>
+          <select id="topicStatusInput" name="status" class="field-select">
+            <option value="Berjalan">Berjalan</option>
+            <option value="Jeda">Jeda</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="topicNextInput">Langkah Berikutnya</label>
+          <input id="topicNextInput" name="nextStep" class="field-input" placeholder="Satu aksi kecil paling jelas..." />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.4rem;">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan Topik</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pencarian Cepat -->
+  <div id="searchModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Pencarian Cepat</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">Esc</button>
+      </div>
+      <input id="searchInput" class="field-input" style="width:100%;" placeholder="Cari topik, ide, sumber belajar, atau arsip..." autocomplete="off" />
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="muara-toast-wrap" aria-live="polite"></div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
